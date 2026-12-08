@@ -1,0 +1,28 @@
+# Insider & Congress Desk configuration
+# The SEC requires a real name and contact email in the User-Agent.
+# Don't put it here: set it as the SEC_USER_AGENT GitHub secret, e.g. "Your Name you@example.com".
+sec_user_agent: "InsiderDesk contact-not-set@example.com"
+
+form4:
+  min_buy_usd: 250000        # Code P open-market buys at or above this total
+  big_buy_usd: 1000000       # bonus tier ("$1M+ CEO cash buy")
+  feed_count: 100            # newest Form 4 filings to pull each run
+  cluster_window_days: 20    # distinct insiders buying the same stock in this window
+  min_price: 5.0             # ignore penny stocks
+
+congress:
+  house: true
+  senate: true
+  min_amount_usd: 15001      # lower bound of the disclosed range ($1,001-$15,000 is ignored)
+  cluster_window_days: 30
+  fresh_lag_days: 15         # disclosed quickly after the trade = bonus
+  stale_lag_days: 40         # disclosed late = penalty
+  check_every_minutes: 30    # House/Senate are slower feeds; don't hammer them
+
+scoring:
+  trade_threshold: 80        # score needed for the executor to buy
+  watch_threshold: 60        # score needed for a Discord "watch" alert (no trade)
+  overlap_window_days: 60    # insider + Congress buying the same ticker
+
+# Posts the 5-line brief. Leave blank here; set DISCORD_WEBHOOK_URL as a GitHub secret.
+discord_webhook_url: ""
