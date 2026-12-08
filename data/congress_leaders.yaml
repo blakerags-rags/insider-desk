@@ -1,0 +1,44 @@
+# Congressional leaders whose stock purchases are trade signals (Wei & Zhou 2025:
+# leaders outperform only AFTER taking the post, so each entry has a term window).
+# Trades are matched on the TRADE date, not the disclosure date.
+# Names match on last name + chamber + the first 3 letters of `first` or any `also` name.
+#
+# REVIEW THIS FILE EVERY NEW CONGRESS (every 2 years, January of odd years).
+# A scheduled Claude task does it automatically; the scanner also posts a
+# Discord warning and flags signals.json once `review_by` has passed.
+
+review_by: 2029-01-15          # 121st Congress convenes Jan 3, 2029
+last_reviewed: 2026-12-08
+sources:
+  - https://www.aacom.org/news-reports/news/2026/11/16/congressional-republicans-elect-leadership-for-the-120th-congress
+  - https://www.aacom.org/news-reports/news/2026/12/01/democrats-chart-leadership-course-for-the-120th-congress
+  - https://news.bgov.com/bloomberg-government-news/sen-brian-schatz-elected-unanimously-as-next-democratic-whip
+
+leaders:
+  # ---- 120th Congress (from Jan 3, 2027) ----
+  - {first: Hakeem, last: Jeffries, chamber: house, role: Speaker (nominee), from: 2027-01-03, to: 2029-01-02}
+  - {first: Katherine, last: Clark, also: [Katherine, Kate], chamber: house, role: Majority Leader, from: 2027-01-03, to: 2029-01-02}
+  - {first: Pete, last: Aguilar, also: [Pete, Peter], chamber: house, role: Majority Whip, from: 2027-01-03, to: 2029-01-02}
+  - {first: Ted, last: Lieu, also: [Ted, Theodore], chamber: house, role: Democratic Caucus Chair, from: 2027-01-03, to: 2029-01-02}
+  - {first: Jim, last: Jordan, also: [Jim, James], chamber: house, role: Minority Leader, from: 2027-01-03, to: 2029-01-02}
+  - {first: Tom, last: Emmer, also: [Tom, Thomas], chamber: house, role: Minority Whip, from: 2027-01-03, to: 2029-01-02}
+  - {first: Lisa, last: McClain, chamber: house, role: Republican Conference Chair, from: 2027-01-03, to: 2029-01-02}
+  - {first: Chuck, last: Schumer, also: [Chuck, Charles], chamber: senate, role: Majority Leader, from: 2027-01-03, to: 2029-01-02}
+  - {first: Brian, last: Schatz, chamber: senate, role: Majority Whip, from: 2027-01-03, to: 2029-01-02}
+  - {first: John, last: Thune, chamber: senate, role: Minority Leader, from: 2027-01-03, to: 2029-01-02}
+  - {first: John, last: Barrasso, chamber: senate, role: Minority Whip, from: 2027-01-03, to: 2029-01-02}
+  - {first: Tom, last: Cotton, also: [Tom, Thomas], chamber: senate, role: Republican Conference Chair, from: 2027-01-03, to: 2029-01-02}
+
+  # ---- 119th Congress (through Jan 2, 2027; disclosures lag up to 45 days) ----
+  - {first: Mike, last: Johnson, also: [Mike, Michael, James], chamber: house, role: Speaker, from: 2025-01-03, to: 2027-01-02}
+  - {first: Steve, last: Scalise, also: [Steve, Stephen], chamber: house, role: Majority Leader, from: 2025-01-03, to: 2027-01-02}
+  - {first: Tom, last: Emmer, also: [Tom, Thomas], chamber: house, role: Majority Whip, from: 2025-01-03, to: 2027-01-02}
+  - {first: Lisa, last: McClain, chamber: house, role: Republican Conference Chair, from: 2025-01-03, to: 2027-01-02}
+  - {first: Hakeem, last: Jeffries, chamber: house, role: Minority Leader, from: 2025-01-03, to: 2027-01-02}
+  - {first: Katherine, last: Clark, also: [Katherine, Kate], chamber: house, role: Minority Whip, from: 2025-01-03, to: 2027-01-02}
+  - {first: Pete, last: Aguilar, also: [Pete, Peter], chamber: house, role: Democratic Caucus Chair, from: 2025-01-03, to: 2027-01-02}
+  - {first: John, last: Thune, chamber: senate, role: Majority Leader, from: 2025-01-03, to: 2027-01-02}
+  - {first: John, last: Barrasso, chamber: senate, role: Majority Whip, from: 2025-01-03, to: 2027-01-02}
+  - {first: Tom, last: Cotton, also: [Tom, Thomas], chamber: senate, role: Republican Conference Chair, from: 2025-01-03, to: 2027-01-02}
+  - {first: Chuck, last: Schumer, also: [Chuck, Charles], chamber: senate, role: Minority Leader, from: 2025-01-03, to: 2027-01-02}
+  - {first: Dick, last: Durbin, also: [Dick, Richard], chamber: senate, role: Minority Whip, from: 2025-01-03, to: 2027-01-02}

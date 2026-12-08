@@ -1,17 +1,32 @@
 # Insider & Congress Desk
 
-A free, always-on version of the "5 bots" setup from the Reddit post. It covers the
-Form 4 and Congress parts. It runs on GitHub's servers, so your laptop can stay shut.
+The signal half of Blake's MCP-account strategy: 85% in a 3x S&P 500 fund switched by a
+10-month trend filter, 15% in up to 3 stocks from the four signals below. It runs on
+GitHub's servers every 5 minutes; a scheduled Claude task does the trading.
 
-| Post's bot | Here | What it does |
+| Priority | Signal | Qualifies when | Hold |
+|---|---|---|---|
+| 1 | Congress leader buy | A leader in `data/congress_leaders.yaml` (Speaker, floor leaders, whips, conference chairs) discloses a purchase of $15,001+ made while in that post | 30 days |
+| 2 | Insider cluster | 2+ different officers/directors make open-market (code P) buys within 20 days, $250K+ combined, none routine | ~3 months |
+| 3 | Large insider buy | One officer or director buys $1M+, not routine | 30 days |
+| 4 | Senate buy | A senator discloses a purchase of $50,001+ | 30 days |
+
+All signals: buy on the filing day, stop at -15%. Ignored: sales, rank-and-file House
+trades, 10% owners and funds, 10b5-1 plan trades, stocks under $5. "Routine" = the same
+insider bought in the same calendar month last year (Cohen, Malloy & Pomorski 2012); this
+check needs a year of history, so it starts filtering in December 2027.
+
+| Part | File | What it does |
 |---|---|---|
-| FORM 4 WATCH | `desk/form4_watch.py` | Every 5 min, pulls the newest 100 SEC Form 4s. Keeps only **Code P open-market cash buys ≥ $250K**. Drops grants, option exercises, tax withholding, sales, 10b5-1 plan trades and penny stocks. |
-| CONGRESS RADAR | `desk/congress_radar.py` | Every 30 min, reads new House Clerk PTRs (PDF) and Senate eFD PTRs. Keeps stock purchases of $15K or more. |
-| CONVERGENCE | `desk/convergence.py` | Scores each buy 0–100 for insider clusters, CEO/CFO buys, $1M+ size, committee-oversees-industry, Congress + insider overlap and filing freshness. **80+ = trade**, 60–79 = watch, under 60 dies. |
-| BRIEF | `desk/brief.py` | 5-line Discord ping with exact size, price and the official filing link. |
-| (execution) | `EXECUTOR_PROMPT.md` | A scheduled Claude task trades the 80+ signals in your **Robinhood Agentic account** with fixed risk rules. |
+| Form 4 watch | `desk/form4_watch.py` | Newest 100 SEC Form 4s every run; keeps officer/director open-market buys of $10K+ |
+| Congress radar | `desk/congress_radar.py` | New House Clerk and Senate eFD transaction reports every 30 min |
+| Signals | `desk/signals.py` | Applies the four rules above and the leader roster |
+| Brief | `desk/brief.py` | Discord message per signal, plus a warning if the leader roster is out of date |
+| Trading | `EXECUTOR_PROMPT.md` | Rules the scheduled Claude task follows in the Robinhood Agentic account |
 
-The post's "whale wallets" bot (crypto and prediction-market wallets) isn't included.
+**Leader roster:** `data/congress_leaders.yaml` lists each leader with the dates they held
+the post. A scheduled Claude task reviews it every January of a new Congress (odd years);
+the scanner also posts a Discord warning once its `review_by` date passes.
 
 ## Setup (about 15 minutes, on a computer)
 
@@ -29,8 +44,7 @@ The post's "whale wallets" bot (crypto and prediction-market wallets) isn't incl
    Agentic account with only what you're willing to risk.
    In Claude, go to Settings → Connectors → Add custom connector →
    `https://agent.robinhood.com/mcp/trading`.
-5. **Executor:** ask Claude to create a scheduled task from `EXECUTOR_PROMPT.md` (fill in
-   your GitHub name and starting deposit). Run it hourly during market hours.
+5. **Executor:** a scheduled Claude task runs `EXECUTOR_PROMPT.md` hourly during market hours.
 
 **Kill switch:** add an empty file named `PAUSE` to the repo. The executor then only
 manages exits and makes no new buys. To stop completely, pause the scheduled task, or
@@ -44,10 +58,10 @@ To run the tests: `python -m pytest -q tests` (offline, using sample filings).
 
 ## Honest limits
 
-- Insider buys must be filed within 2 business days, but Congress trades can be disclosed
-  up to 45 days later. The desk scores staleness, but it can't remove the lag.
-- Research says lone buys are weak and clusters are stronger. Even so, past edge isn't
-  promised edge. This is an experiment: keep it small.
+- Most insider-trading edge happens before the Form 4 is public; the recent post-filing
+  edge is small. The sleeve must beat SPY by ~7 points a year to beat leaving the money in
+  the 3x core, and a review task checks that after 12 months.
+- Congress trades can be disclosed up to 45 days late; only leader and Senate buys are used.
 - The House and Senate sites change their formats from time to time. If the Congress
   side goes quiet, check the Actions log. Paper filings (scanned PDFs) are skipped.
 - GitHub can delay 5-minute schedules at busy times, and it disables schedules in repos

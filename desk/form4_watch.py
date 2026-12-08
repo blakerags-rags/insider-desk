@@ -103,10 +103,13 @@ def parse_form4(xml_bytes, accession, url, cfg):
     if plan_flag or not ticker or ticker in ("NONE", "N/A") or shares <= 0:
         return []
     avg_px = value / shares
-    if value < cfg["form4"]["min_buy_usd"] or avg_px < cfg["form4"]["min_price"]:
+    if value < cfg["form4"]["min_row_usd"] or avg_px < cfg["form4"]["min_price"]:
         return []
 
     owner = owners[0] if owners else {}
+    # Only officers and directors count; 10% owners and funds are a different kind of buyer
+    if not (owner.get("officer") or owner.get("director")):
+        return []
     title = owner.get("title", "")
     return [{
         "source": "form4",
@@ -149,5 +152,5 @@ def scan(cfg, state, log):
                 events.append(ev)
         except Exception as e:  # one bad filing must not stop the run
             log(f"form4 {acc}: {e}")
-    log(f"form4: {len(filings)} filings checked, {len(events)} Code P buys kept")
+    log(f"form4: {len(filings)} filings checked, {len(events)} officer/director Code P buys kept")
     return events, len(filings)

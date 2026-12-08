@@ -4,25 +4,33 @@
 sec_user_agent: "InsiderDesk contact-not-set@example.com"
 
 form4:
-  min_buy_usd: 250000        # Code P open-market buys at or above this total
-  big_buy_usd: 1000000       # bonus tier ("$1M+ CEO cash buy")
   feed_count: 100            # newest Form 4 filings to pull each run
-  cluster_window_days: 20    # distinct insiders buying the same stock in this window
+  min_row_usd: 10000         # record officer/director open-market buys at or above this (cluster building blocks)
   min_price: 5.0             # ignore penny stocks
 
+signals:
+  # 1. Congressional leader buys (roster: data/congress_leaders.yaml)
+  leader_min_usd: 15001
+  leader_hold_days: 30
+  # 2. Opportunistic insider cluster
+  cluster_min_insiders: 2
+  cluster_window_days: 20
+  cluster_min_usd: 250000
+  cluster_hold_days: 91      # ~3 months
+  # 3. Large single insider buy
+  single_min_usd: 1000000
+  single_hold_days: 30
+  # 4. Senate purchase
+  senate_min_usd: 50001
+  senate_hold_days: 30
+  # all signals
+  stop_pct: 15
+  board_days: 3              # how long a signal stays on the board for the trader
+
 congress:
-  house: true
+  house: true                # needed for House leaders; rank-and-file House trades are ignored
   senate: true
-  min_amount_usd: 15001      # lower bound of the disclosed range ($1,001-$15,000 is ignored)
-  cluster_window_days: 30
-  fresh_lag_days: 15         # disclosed quickly after the trade = bonus
-  stale_lag_days: 40         # disclosed late = penalty
-  check_every_minutes: 30    # House/Senate are slower feeds; don't hammer them
+  check_every_minutes: 30
 
-scoring:
-  trade_threshold: 80        # score needed for the executor to buy
-  watch_threshold: 60        # score needed for a Discord "watch" alert (no trade)
-  overlap_window_days: 60    # insider + Congress buying the same ticker
-
-# Posts the 5-line brief. Leave blank here; set DISCORD_WEBHOOK_URL as a GitHub secret.
+# Posts the brief. Leave blank here; set DISCORD_WEBHOOK_URL as a GitHub secret.
 discord_webhook_url: ""

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""One pass of the desk: scan -> score -> brief -> write data/signals.json.
+"""One pass of the desk: scan -> signals -> brief -> write data/signals.json.
 
-Run it on a schedule (the included GitHub Actions workflow runs it every 5 minutes).
+Run on a schedule (the GitHub Actions workflow runs it every 5 minutes).
     python run.py            # live
-    python run.py --no-alert # scan and score without posting to Discord
+    python run.py --no-alert # scan without posting to Discord
 """
 import json
 import sys
 from datetime import datetime
 
-from desk import brief, committees, congress_radar, convergence, form4_watch
+from desk import brief, congress_radar, form4_watch, signals
 from desk.common import (HISTORY_PATH, SIGNALS_PATH, days_ago, load_config,
-                         load_state, now_utc, save_state)
+                         load_state, now_utc, save_state, today)
 
 
 def log(msg):
@@ -21,10 +21,14 @@ def log(msg):
 def main():
     cfg = load_config()
     state = load_state()
+    roster = signals.load_roster()
+    status = signals.roster_status(roster)
     new_events, scanned = [], 0
 
     try:
         ev, n = form4_watch.scan(cfg, state, log)
+        for e in ev:
+            signals.mark_routine(e, state)
         new_events += ev
         scanned += n
     except Exception as e:
@@ -40,42 +44,32 @@ def main():
         state["last_congress_check"] = now_utc().isoformat()
 
     state["events"].extend(new_events)
-    rosters = None
-    if any(e["source"] != "form4" and e["side"] == "buy" for e in new_events):
-        try:
-            rosters = committees.load_rosters()
-        except Exception as e:
-            log(f"committee rosters unavailable: {e}")
-
-    scored = convergence.score_all(new_events, state["events"], cfg, state, rosters)
-    alerts = [e for e in scored if e["tier"] in ("trade", "watch")]
+    new_signals = signals.build(new_events, state["events"], cfg, state, roster, log)
     log(f"run: {scanned} filings scanned, {len(new_events)} transactions kept, "
-        f"{len(alerts)} alerts ({sum(e['tier'] == 'trade' for e in alerts)} trade-grade)")
+        f"{len(new_signals)} new signals")
 
-    # rolling signal board for the executor (last 7 days)
-    state.setdefault("scored", []).extend(alerts)
-    state["scored"] = [e for e in state["scored"] if e["event_date"] >= days_ago(30)]
-    best = {}  # one row per ticker: the highest-scoring, then newest, signal
-    for e in state["scored"]:
-        if e["event_date"] < days_ago(7):
-            continue
-        cur = best.get(e["ticker"])
-        if cur is None or (e["score"], e["event_date"]) > (cur["score"], cur["event_date"]):
-            best[e["ticker"]] = e
-    recent = sorted(best.values(), key=lambda e: (e["event_date"], e["score"]), reverse=True)
+    state.setdefault("signals", []).extend(new_signals)
+    state["signals"] = [s for s in state["signals"] if s["event_date"] >= days_ago(120)]
+    board = [s for s in state["signals"] if s["event_date"] >= days_ago(cfg["signals"]["board_days"])]
+    board.sort(key=lambda s: s["event_date"], reverse=True)
+    board.sort(key=lambda s: s["priority"])
     SIGNALS_PATH.parent.mkdir(parents=True, exist_ok=True)
     SIGNALS_PATH.write_text(json.dumps({
         "generated_at": now_utc().isoformat(),
-        "trade_threshold": cfg["scoring"]["trade_threshold"],
-        "trade": [e for e in recent if e["tier"] == "trade"],
-        "watch": [e for e in recent if e["tier"] == "watch"],
+        "roster": status,
+        "signals": board,
     }, indent=1))
     with open(HISTORY_PATH, "a") as f:
-        for e in scored:
-            f.write(json.dumps(e) + "\n")
+        for s in new_signals:
+            f.write(json.dumps(s) + "\n")
 
+    notices = []
+    if status["stale"] and state.get("last_stale_warn") != today().isoformat():
+        notices.append(f"**Congress leader roster is out of date** (review was due {status['review_by']}). "
+                       "Update data/congress_leaders.yaml for the new Congress.")
+        state["last_stale_warn"] = today().isoformat()
     if "--no-alert" not in sys.argv:
-        brief.send(cfg.get("discord_webhook_url"), alerts, log)
+        brief.send(cfg.get("discord_webhook_url"), new_signals, log, notices)
 
     state.pop("_tickers", None)
     save_state(state)
