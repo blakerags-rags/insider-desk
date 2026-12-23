@@ -229,7 +229,8 @@ def senate_scan(cfg, state, log):
     return events, checked
 
 
-def scan(cfg, state, log):
+def scan(cfg, state, log, failures=None):
+    """Scan enabled chambers. Names of sources that raised are appended to failures."""
     events, checked = [], 0
     for enabled, fn in ((cfg["congress"]["house"], house_scan), (cfg["congress"]["senate"], senate_scan)):
         if not enabled:
@@ -240,4 +241,6 @@ def scan(cfg, state, log):
             checked += n
         except Exception as e:  # a site being down must not stop the Form 4 side
             log(f"{fn.__name__} failed: {e}")
+            if failures is not None:
+                failures.append(fn.__name__)
     return events, checked

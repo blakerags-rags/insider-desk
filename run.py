@@ -24,6 +24,7 @@ def main():
     roster = signals.load_roster()
     status = signals.roster_status(roster)
     new_events, scanned = [], 0
+    attempted, failures = ["form4"], []
 
     try:
         ev, n = form4_watch.scan(cfg, state, log)
@@ -33,12 +34,15 @@ def main():
         scanned += n
     except Exception as e:
         log(f"form4 scan failed: {e}")
+        failures.append("form4")
 
     last = state.get("last_congress_check")
     due = (not last or (now_utc() - datetime.fromisoformat(last)).total_seconds()
            >= cfg["congress"]["check_every_minutes"] * 60)
     if due:
-        ev, n = congress_radar.scan(cfg, state, log)
+        attempted += [name for name, on in (("house_scan", cfg["congress"]["house"]),
+                                            ("senate_scan", cfg["congress"]["senate"])) if on]
+        ev, n = congress_radar.scan(cfg, state, log, failures)
         new_events += ev
         scanned += n
         state["last_congress_check"] = now_utc().isoformat()
@@ -73,6 +77,12 @@ def main():
 
     state.pop("_tickers", None)
     save_state(state)
+
+    # A run where every source errored is a broken desk, not a quiet market:
+    # exit non-zero so GitHub marks the run failed (and emails the repo owner).
+    if failures and set(failures) >= set(attempted):
+        log(f"ALL SOURCES FAILED ({', '.join(failures)}): no filings were read this run")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

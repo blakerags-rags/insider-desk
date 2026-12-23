@@ -202,3 +202,27 @@ def test_full_run_mocked(tmp_path, monkeypatch):
     assert board["roster"]["stale"] is False
     state = json.loads((tmp_path / "state.json").read_text())
     assert len(state["seen_form4"]) == 3 and "owner_months" in state
+
+
+def test_clean_header_value():
+    from desk.common import clean_header_value
+    assert clean_header_value("Blake Smith blake@example.com\n") == "Blake Smith blake@example.com"
+    assert clean_header_value("  Blake\r\nSmith  b@x.com ") == "Blake Smith b@x.com"
+    assert clean_header_value("Blake \u201cB\u201d Smith \u2014 b@x.com") == "Blake B Smith b@x.com"
+    assert clean_header_value("\n \t") is None
+    assert clean_header_value(None) is None
+
+
+def test_scan_reports_failures():
+    from desk import congress_radar
+    cfg = {"congress": {"house": True, "senate": True}}
+    failures = []
+    def boom(*a):
+        raise ValueError("Invalid header value")
+    orig = congress_radar.house_scan, congress_radar.senate_scan
+    congress_radar.house_scan = congress_radar.senate_scan = boom
+    try:
+        congress_radar.scan(cfg, {}, lambda m: None, failures)
+    finally:
+        congress_radar.house_scan, congress_radar.senate_scan = orig
+    assert len(failures) == 2

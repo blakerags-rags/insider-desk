@@ -23,10 +23,25 @@ def load_config():
     env_hook = os.environ.get("DISCORD_WEBHOOK_URL")
     if env_hook:
         cfg["discord_webhook_url"] = env_hook
-    env_ua = os.environ.get("SEC_USER_AGENT")
+    env_ua = clean_header_value(os.environ.get("SEC_USER_AGENT"))
     if env_ua:
         cfg["sec_user_agent"] = env_ua
     return cfg
+
+
+def clean_header_value(value):
+    """Make a pasted secret safe to send as an HTTP header.
+
+    Pasting often adds a trailing newline, line breaks, or curly quotes/em dashes,
+    any of which makes urllib refuse the header ("Invalid header value").
+    Collapse all whitespace to single spaces and drop non-ASCII characters.
+    """
+    if not value:
+        return None
+    value = value.encode("ascii", "ignore").decode("ascii")
+    value = " ".join(value.split())  # also removes newlines/tabs/control whitespace
+    value = "".join(ch for ch in value if ch.isprintable())
+    return value or None
 
 
 def http_get(url, user_agent, headers=None, data=None, opener=None, retries=3):
