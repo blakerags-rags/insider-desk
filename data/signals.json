@@ -1,9 +1,26 @@
 {
- "generated_at": "2026-12-23T17:21:32.951573+00:00",
+ "generated_at": "2026-12-23T18:06:53.918063+00:00",
  "roster": {
   "review_by": "2029-01-15",
   "last_reviewed": "2026-12-08",
   "stale": false
  },
- "signals": []
+ "signals": [
+  {
+   "id": "cluster-ESOA-0001104659-26-140492",
+   "type": "cluster",
+   "priority": 2,
+   "ticker": "ESOA",
+   "who": "REYNOLDS DOUGLAS V (President), REYNOLDS MARSHALL T (Director)",
+   "role": "2 insiders",
+   "detail": "2 insiders bought $966,001 in 20 days",
+   "trade_date": "2026-12-18",
+   "event_date": "2026-12-23",
+   "hold_days": 91,
+   "stop_pct": 15,
+   "link": "https://www.sec.gov/Archives/edgar/data/1357971/000110465926140492/0001104659-26-140492-index.htm",
+   "value_usd": 966001,
+   "price": 8.602
+  }
+ ]
 }
