@@ -58487,9 +58487,25 @@
    "value_usd": 2482806,
    "who": "KAMFAR RAMIN",
    "who_id": "0001111908"
+  },
+  {
+   "amount": "$1,001 - $15,000",
+   "amount_low": 1001,
+   "chamber": "house",
+   "district": "PA03",
+   "event_date": "2026-12-23",
+   "first": "Dwight",
+   "id": "H20038106-0",
+   "last": "Evans",
+   "link": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038106.pdf",
+   "side": "sell",
+   "source": "house",
+   "ticker": "NVDA",
+   "trade_date": "2026-12-11",
+   "who": "Rep. Dwight Evans"
   }
  ],
- "last_congress_check": "2026-12-24T17:17:09.682238+00:00",
+ "last_congress_check": "2026-12-24T17:59:29.333627+00:00",
  "owner_months": {
   "0001057350": [
    "2026-12"
@@ -59725,7 +59741,8 @@
   "20034298",
   "20034984",
   "20035691",
-  "20038041"
+  "20038041",
+  "20038106"
  ],
  "seen_senate": [
   "9285785f-5c74-4160-b9cb-6a3d8d364f9f",
