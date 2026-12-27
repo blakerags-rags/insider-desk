@@ -1,42 +1,9 @@
 {
- "generated_at": "2026-12-26T23:30:26.549402+00:00",
+ "generated_at": "2026-12-27T00:01:59.166885+00:00",
  "roster": {
   "review_by": "2029-01-15",
   "last_reviewed": "2026-12-08",
   "stale": false
  },
- "signals": [
-  {
-   "detail": "2 insiders bought $966,001 in 20 days",
-   "event_date": "2026-12-23",
-   "hold_days": 91,
-   "id": "cluster-ESOA-0001104659-26-140492",
-   "link": "https://www.sec.gov/Archives/edgar/data/1357971/000110465926140492/0001104659-26-140492-index.htm",
-   "price": 8.602,
-   "priority": 2,
-   "role": "2 insiders",
-   "stop_pct": 15,
-   "ticker": "ESOA",
-   "trade_date": "2026-12-18",
-   "type": "cluster",
-   "value_usd": 966001,
-   "who": "REYNOLDS DOUGLAS V (President), REYNOLDS MARSHALL T (Director)"
-  },
-  {
-   "detail": "$2,482,806 open-market buy at $11.55",
-   "event_date": "2026-12-23",
-   "hold_days": 30,
-   "id": "single-BPRE-0001398344-26-022224",
-   "link": "https://www.sec.gov/Archives/edgar/data/1551047/000139834426022224/0001398344-26-022224-index.htm",
-   "price": 11.5479,
-   "priority": 3,
-   "role": "Director",
-   "stop_pct": 15,
-   "ticker": "BPRE",
-   "trade_date": "2026-12-21",
-   "type": "single",
-   "value_usd": 2482806,
-   "who": "KAMFAR RAMIN"
-  }
- ]
+ "signals": []
 }
