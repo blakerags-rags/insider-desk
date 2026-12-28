@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T23:16:52.247464+00:00",
+ "generated_at": "2026-12-28T23:57:33.864031+00:00",
  "roster": {
   "review_by": "2029-01-15",
   "last_reviewed": "2026-12-08",
@@ -7,20 +7,20 @@
  },
  "signals": [
   {
-   "id": "single-UTI-0001193125-26-510972",
-   "type": "single",
-   "priority": 3,
-   "ticker": "UTI",
-   "who": "Coliseum Capital Management, LLC",
-   "role": "Director",
    "detail": "$25,243,888 open-market buy at $26.56",
-   "trade_date": "2026-12-23",
    "event_date": "2026-12-28",
    "hold_days": 30,
-   "stop_pct": 15,
+   "id": "single-UTI-0001193125-26-510972",
    "link": "https://www.sec.gov/Archives/edgar/data/1454123/000119312526510972/0001193125-26-510972-index.htm",
+   "price": 26.5554,
+   "priority": 3,
+   "role": "Director",
+   "stop_pct": 15,
+   "ticker": "UTI",
+   "trade_date": "2026-12-23",
+   "type": "single",
    "value_usd": 25243888,
-   "price": 26.5554
+   "who": "Coliseum Capital Management, LLC"
   }
  ]
 }
