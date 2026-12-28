@@ -58525,9 +58525,97 @@
    "value_usd": 345246,
    "who": "KAMFAR RAMIN",
    "who_id": "0001111908"
+  },
+  {
+   "director": true,
+   "event_date": "2026-12-28",
+   "id": "0001193125-26-510972",
+   "issuer": "UNIVERSAL TECHNICAL INSTITUTE INC",
+   "issuer_cik": "0001261654",
+   "link": "https://www.sec.gov/Archives/edgar/data/1454123/000119312526510972/0001193125-26-510972-index.htm",
+   "officer": false,
+   "price": 26.5554,
+   "role": "Director",
+   "routine": false,
+   "shares": 950613,
+   "side": "buy",
+   "source": "form4",
+   "ten_pct_only": false,
+   "ticker": "UTI",
+   "top_exec": false,
+   "trade_date": "2026-12-23",
+   "value_usd": 25243888,
+   "who": "Coliseum Capital Management, LLC",
+   "who_id": "0001409751"
+  },
+  {
+   "director": true,
+   "event_date": "2026-12-28",
+   "id": "0002112895-26-000007",
+   "issuer": "Dole plc",
+   "issuer_cik": "0001857475",
+   "link": "https://www.sec.gov/Archives/edgar/data/2112895/000211289526000007/0002112895-26-000007-index.htm",
+   "officer": true,
+   "price": 13.4069,
+   "role": "Chief Financial Officer",
+   "routine": false,
+   "shares": 947,
+   "side": "buy",
+   "source": "form4",
+   "ten_pct_only": false,
+   "ticker": "DOLE",
+   "top_exec": true,
+   "trade_date": "2026-12-22",
+   "value_usd": 12700,
+   "who": "Devine Jacinta Frances",
+   "who_id": "0002112895"
+  },
+  {
+   "director": true,
+   "event_date": "2026-12-28",
+   "id": "0002112899-26-000006",
+   "issuer": "Dole plc",
+   "issuer_cik": "0001857475",
+   "link": "https://www.sec.gov/Archives/edgar/data/2112899/000211289926000006/0002112899-26-000006-index.htm",
+   "officer": true,
+   "price": 13.4069,
+   "role": "Chief Executive Officer",
+   "routine": false,
+   "shares": 895,
+   "side": "buy",
+   "source": "form4",
+   "ten_pct_only": false,
+   "ticker": "DOLE",
+   "top_exec": true,
+   "trade_date": "2026-12-22",
+   "value_usd": 12000,
+   "who": "Byrne Rory Patrick",
+   "who_id": "0002112899"
+  },
+  {
+   "director": true,
+   "event_date": "2026-12-28",
+   "id": "0002112900-26-000008",
+   "issuer": "Dole plc",
+   "issuer_cik": "0001857475",
+   "link": "https://www.sec.gov/Archives/edgar/data/2112900/000211290026000008/0002112900-26-000008-index.htm",
+   "officer": true,
+   "price": 13.4069,
+   "role": "Executive Chairman",
+   "routine": false,
+   "shares": 947,
+   "side": "buy",
+   "source": "form4",
+   "ten_pct_only": false,
+   "ticker": "DOLE",
+   "top_exec": true,
+   "trade_date": "2026-12-22",
+   "value_usd": 12700,
+   "who": "McCann Carl Patrick",
+   "who_id": "0002112900"
   }
  ],
- "last_congress_check": "2026-12-28T22:28:01.674866+00:00",
+ "last_congress_check": "2026-12-28T23:16:52.246545+00:00",
  "owner_months": {
   "0001057350": [
    "2026-12"
@@ -58538,7 +58626,19 @@
   "0001270979": [
    "2026-12"
   ],
+  "0001409751": [
+   "2026-12"
+  ],
   "0001785329": [
+   "2026-12"
+  ],
+  "0002112895": [
+   "2026-12"
+  ],
+  "0002112899": [
+   "2026-12"
+  ],
+  "0002112900": [
    "2026-12"
   ]
  },
@@ -59981,7 +60081,40 @@
   "0001104659-26-141037",
   "0001839882-26-061762",
   "0001437749-26-040769",
-  "0001184158-26-000020"
+  "0001184158-26-000020",
+  "0001193125-26-510972",
+  "0002041385-26-000081",
+  "0002041385-26-000080",
+  "0002041385-26-000079",
+  "0002041385-26-000078",
+  "0001901021-26-000028",
+  "0002012024-26-000013",
+  "0002038740-26-000015",
+  "0002127025-26-000011",
+  "0000354190-26-000237",
+  "0001104659-26-141056",
+  "0001299581-26-000009",
+  "0001827011-26-000049",
+  "0002073679-26-000186",
+  "0001104659-26-141053",
+  "0001193125-26-510961",
+  "0000029534-26-000106",
+  "0001213900-26-133182",
+  "0001628280-26-081332",
+  "0001193125-26-510930",
+  "0002112895-26-000007",
+  "0002112899-26-000006",
+  "0002080452-26-000017",
+  "0002112900-26-000008",
+  "0001839882-26-061769",
+  "0001639407-26-000022",
+  "0001607776-26-000022",
+  "0001469998-26-000019",
+  "0001808766-26-000012",
+  "0001730226-26-000008",
+  "0001213900-26-133175",
+  "0001213900-26-133172",
+  "0001193125-26-510911"
  ],
  "seen_house": [
   "20034201",
@@ -60568,6 +60701,22 @@
    "type": "single",
    "value_usd": 2482806,
    "who": "KAMFAR RAMIN"
+  },
+  {
+   "detail": "$25,243,888 open-market buy at $26.56",
+   "event_date": "2026-12-28",
+   "hold_days": 30,
+   "id": "single-UTI-0001193125-26-510972",
+   "link": "https://www.sec.gov/Archives/edgar/data/1454123/000119312526510972/0001193125-26-510972-index.htm",
+   "price": 26.5554,
+   "priority": 3,
+   "role": "Director",
+   "stop_pct": 15,
+   "ticker": "UTI",
+   "trade_date": "2026-12-23",
+   "type": "single",
+   "value_usd": 25243888,
+   "who": "Coliseum Capital Management, LLC"
   }
  ]
 }
