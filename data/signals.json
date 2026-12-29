@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T21:59:03.032986+00:00",
+ "generated_at": "2026-12-29T22:37:19.663797+00:00",
  "roster": {
   "review_by": "2029-01-15",
   "last_reviewed": "2026-12-08",
@@ -7,20 +7,20 @@
  },
  "signals": [
   {
-   "id": "single-BBTX-0001231919-26-001797",
-   "type": "single",
-   "priority": 3,
-   "ticker": "BBTX",
-   "who": "RA CAPITAL MANAGEMENT, L.P.",
-   "role": "Director",
    "detail": "$1,275,950 open-market buy at $14.82",
-   "trade_date": "2026-12-24",
    "event_date": "2026-12-29",
    "hold_days": 30,
-   "stop_pct": 15,
+   "id": "single-BBTX-0001231919-26-001797",
    "link": "https://www.sec.gov/Archives/edgar/data/2044950/000123191926001797/0001231919-26-001797-index.htm",
+   "price": 14.8199,
+   "priority": 3,
+   "role": "Director",
+   "stop_pct": 15,
+   "ticker": "BBTX",
+   "trade_date": "2026-12-24",
+   "type": "single",
    "value_usd": 1275950,
-   "price": 14.8199
+   "who": "RA CAPITAL MANAGEMENT, L.P."
   },
   {
    "detail": "$25,243,888 open-market buy at $26.56",
