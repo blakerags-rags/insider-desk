@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T23:20:14.243865+00:00",
+ "generated_at": "2026-12-30T23:57:11.875315+00:00",
  "roster": {
   "review_by": "2029-01-15",
   "last_reviewed": "2026-12-08",
@@ -23,20 +23,20 @@
    "who": "GEORGE W WHITNEY"
   },
   {
-   "id": "single-KYMR-0001193125-26-515534",
-   "type": "single",
-   "priority": 3,
-   "ticker": "KYMR",
-   "who": "BAKER BROS. ADVISORS LP",
-   "role": "Director",
    "detail": "$19,999,863 open-market buy at $152.14",
-   "trade_date": "2026-12-28",
    "event_date": "2026-12-30",
    "hold_days": 30,
-   "stop_pct": 15,
+   "id": "single-KYMR-0001193125-26-515534",
    "link": "https://www.sec.gov/Archives/edgar/data/2172823/000119312526515534/0001193125-26-515534-index.htm",
+   "price": 152.1365,
+   "priority": 3,
+   "role": "Director",
+   "stop_pct": 15,
+   "ticker": "KYMR",
+   "trade_date": "2026-12-28",
+   "type": "single",
    "value_usd": 19999863,
-   "price": 152.1365
+   "who": "BAKER BROS. ADVISORS LP"
   },
   {
    "detail": "$1,275,950 open-market buy at $14.82",
