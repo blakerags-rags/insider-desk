@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T22:00:15.812530+00:00",
+ "generated_at": "2026-12-30T22:43:21.288425+00:00",
  "roster": {
   "review_by": "2029-01-15",
   "last_reviewed": "2026-12-08",
@@ -7,20 +7,20 @@
  },
  "signals": [
   {
-   "id": "single-FUND-0001193125-26-515397",
-   "type": "single",
-   "priority": 3,
-   "ticker": "FUND",
-   "who": "GEORGE W WHITNEY",
-   "role": "Director",
    "detail": "$4,808,174 open-market buy at $8.54",
-   "trade_date": "2026-12-29",
    "event_date": "2026-12-30",
    "hold_days": 30,
-   "stop_pct": 15,
+   "id": "single-FUND-0001193125-26-515397",
    "link": "https://www.sec.gov/Archives/edgar/data/1185838/000119312526515397/0001193125-26-515397-index.htm",
+   "price": 8.54,
+   "priority": 3,
+   "role": "Director",
+   "stop_pct": 15,
+   "ticker": "FUND",
+   "trade_date": "2026-12-29",
+   "type": "single",
    "value_usd": 4808174,
-   "price": 8.54
+   "who": "GEORGE W WHITNEY"
   },
   {
    "detail": "$1,275,950 open-market buy at $14.82",
