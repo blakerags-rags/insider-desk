@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T22:24:32.140738+00:00",
+ "generated_at": "2026-12-31T23:05:02.398060+00:00",
  "roster": {
   "review_by": "2029-01-15",
   "last_reviewed": "2026-12-08",
@@ -7,20 +7,20 @@
  },
  "signals": [
   {
-   "id": "single-NESR-0000947871-26-001151",
-   "type": "single",
-   "priority": 3,
-   "ticker": "NESR",
-   "who": "Al-Nowais Yousif Mohammed Ali Nasser",
-   "role": "Director",
    "detail": "$10,126,325 open-market buy at $21.62",
-   "trade_date": "2026-12-29",
    "event_date": "2026-12-31",
    "hold_days": 30,
-   "stop_pct": 15,
+   "id": "single-NESR-0000947871-26-001151",
    "link": "https://www.sec.gov/Archives/edgar/data/2107083/000094787126001151/0000947871-26-001151-index.htm",
+   "price": 21.6165,
+   "priority": 3,
+   "role": "Director",
+   "stop_pct": 15,
+   "ticker": "NESR",
+   "trade_date": "2026-12-29",
+   "type": "single",
    "value_usd": 10126325,
-   "price": 21.6165
+   "who": "Al-Nowais Yousif Mohammed Ali Nasser"
   },
   {
    "detail": "$4,808,174 open-market buy at $8.54",
