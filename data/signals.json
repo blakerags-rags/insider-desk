@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T23:27:23.056226+00:00",
+ "generated_at": "2027-01-02T00:03:36.160800+00:00",
  "roster": {
   "review_by": "2029-01-15",
   "last_reviewed": "2026-12-08",
@@ -53,22 +53,6 @@
    "type": "single",
    "value_usd": 19999863,
    "who": "BAKER BROS. ADVISORS LP"
-  },
-  {
-   "detail": "$1,275,950 open-market buy at $14.82",
-   "event_date": "2026-12-29",
-   "hold_days": 30,
-   "id": "single-BBTX-0001231919-26-001797",
-   "link": "https://www.sec.gov/Archives/edgar/data/2044950/000123191926001797/0001231919-26-001797-index.htm",
-   "price": 14.8199,
-   "priority": 3,
-   "role": "Director",
-   "stop_pct": 15,
-   "ticker": "BBTX",
-   "trade_date": "2026-12-24",
-   "type": "single",
-   "value_usd": 1275950,
-   "who": "RA CAPITAL MANAGEMENT, L.P."
   }
  ]
 }
